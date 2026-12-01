@@ -1,579 +1,1018 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CIS XI — Forest Journey</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R00TX ACADEMY | كشف الإجابة</title>
+    <!-- استدعاء خطوط Cairo و Tajawal و Share Tech Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&family=Share+Tech+Mono&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Canvas Confetti للاحتفال -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
+    <style>
+        :root {
+            --neon-green: #66FF00;
+            --dark-bg: #050505;
+        }
 
-  <script src="https://cdn.tailwindcss.com"></script>
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 50% 18%, rgba(102, 255, 0, 0.16) 0%, transparent 58%),
+                linear-gradient(rgba(102, 255, 0, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(102, 255, 0, 0.035) 1px, transparent 1px);
+            background-size: 100% 100%, 26px 26px, 26px 26px;
+        }
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['"Cinzel"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            forest: {
-              deep: '#022f2d',
-              base: '#093b26',
-              mid: '#0b462d',
-              light: '#054c46',
-            },
-            cream: {
-              bright: '#fff1e6',
-              gold: '#fff0a4',
-              warm: '#e5cf9d',
-              sand: '#d8be85',
-            },
-          },
-          boxShadow: {
-            creamGlow: '0 0 28px rgba(255, 240, 164, 0.35)',
-            circleCard: '0 12px 24px rgba(1, 20, 19, 0.65)',
-          },
-        },
-      },
-    };
-  </script>
+        .font-mono-tech {
+            font-family: 'Share Tech Mono', monospace;
+        }
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+        .neon-box-glow {
+            box-shadow: 0 0 26px rgba(102, 255, 0, 0.22), inset 0 0 14px rgba(102, 255, 0, 0.08);
+        }
 
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      width: 100%;
-      background-color: #093b26;
-      background-image:
-        radial-gradient(circle at 50% 6%, rgba(5, 76, 70, 0.72) 0%, transparent 55%),
-        radial-gradient(circle at 12% 35%, rgba(255, 241, 230, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 88% 65%, rgba(255, 240, 164, 0.08) 0%, transparent 45%),
-        linear-gradient(180deg, #0b462d 0%, #093b26 52%, #022f2d 100%);
-      color: #fff1e6;
-      overflow-x: hidden;
-    }
+        .neon-text-glow {
+            text-shadow: 0 0 14px rgba(102, 255, 0, 0.85);
+        }
 
-    .forest-texture {
-      background-image:
-        radial-gradient(rgba(255, 241, 230, 0.05) 1px, transparent 1px),
-        radial-gradient(rgba(255, 240, 164, 0.03) 1px, transparent 1px);
-      background-size: 32px 32px, 50px 50px;
-      background-position: 0 0, 16px 25px;
-    }
+        .logo-glow {
+            filter: drop-shadow(0 0 7px rgba(102, 255, 0, 0.5));
+        }
 
-    .type-caret {
-      display: inline-block;
-      width: 2.5px;
-      height: 1.08em;
-      background-color: #fff0a4;
-      vertical-align: -0.14em;
-      margin-left: 3px;
-      box-shadow: 0 0 8px rgba(255, 240, 164, 0.8);
-      animation: caretBlink 0.85s steps(2, start) infinite;
-    }
+        /* حركة الطفو والتمايل الهادئة لشبح الساحر */
+        @keyframes wizardFloat {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-13px) rotate(2.5deg); }
+        }
 
-    @keyframes caretBlink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
+        /* حركة حماسية سريعة أثناء العد التنازلي */
+        @keyframes wizardExcitedBounce {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-16px) scale(1.05); }
+        }
 
-    #celebrationStage {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 60;
-      overflow: hidden;
-      transition: opacity 0.65s ease;
-    }
+        /* حركة ظل الشخصية على الأرض */
+        @keyframes wizardShadow {
+            0%, 100% { transform: scale(1); opacity: 0.48; }
+            50% { transform: scale(0.75); opacity: 0.2; }
+        }
 
-    #celebrationStage.is-fading {
-      opacity: 0;
-    }
+        /* رمش العيون المقوسة اللطيفة ^ ^ */
+        @keyframes happyBlink {
+            0%, 91%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.12); }
+        }
 
-    #burstCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+        /* حركة نبض رقم العد التنازلي (3 -> 2 -> 1) */
+        @keyframes numberPop {
+            0% { opacity: 0; transform: scale(0.35) translateY(6px); }
+            60% { opacity: 1; transform: scale(1.22) translateY(-2px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
 
-    .shockwave-ring {
-      position: absolute;
-      left: 50%;
-      top: 42%;
-      width: 48px;
-      height: 48px;
-      border-radius: 9999px;
-      border: 3px solid #fff0a4;
-      box-shadow:
-        0 0 28px rgba(255, 240, 164, 0.9),
-        inset 0 0 18px rgba(255, 241, 230, 0.45);
-      transform: translate(-50%, -50%) scale(0.15);
-      animation: shockwavePulse var(--ring-dur, 1.25s) cubic-bezier(0.14, 0.88, 0.25, 1) var(--ring-delay, 0s) forwards;
-    }
+        /* قفزة احتفالية للشخصية لحظة ظهور الإجابة */
+        @keyframes wizardCelebrate {
+            0% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.15) rotate(-6deg); }
+            55% { transform: scale(1.2) rotate(6deg); }
+            80% { transform: scale(1.06) rotate(-2deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
 
-    @keyframes shockwavePulse {
-      0% { transform: translate(-50%, -50%) scale(0.15); opacity: 1; }
-      60% { opacity: 0.85; }
-      100% { transform: translate(-50%, -50%) scale(22); opacity: 0; }
-    }
+        /* ظهور بطاقة الإجابة بانسيابية */
+        @keyframes cardReveal {
+            0% { opacity: 0; transform: translateY(24px) scale(0.92); filter: blur(6px); }
+            100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+        }
 
-    .light-ray-sweep {
-      position: absolute;
-      top: -25%;
-      bottom: -25%;
-      width: 34vw;
-      background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(255, 241, 230, 0.05) 25%,
-        rgba(255, 240, 164, 0.3) 50%,
-        rgba(52, 211, 153, 0.14) 72%,
-        transparent 100%
-      );
-      filter: blur(10px);
-      transform: skewX(-22deg) translateX(-160vw);
-      animation: sweepRays 1.45s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
-    }
+        .wizard-float {
+            animation: wizardFloat 3.3s ease-in-out infinite;
+            filter: drop-shadow(0 0 18px rgba(102, 255, 0, 0.55));
+        }
 
-    @keyframes sweepRays {
-      0% { transform: skewX(-22deg) translateX(-160vw); opacity: 0; }
-      25% { opacity: 1; }
-      100% { transform: skewX(-22deg) translateX(240vw); opacity: 0; }
-    }
+        .wizard-excited {
+            animation: wizardExcitedBounce 0.75s ease-in-out infinite;
+            filter: drop-shadow(0 0 24px rgba(102, 255, 0, 0.78));
+        }
 
-    /* Carved wooden plaque circle styling */
-    .wood-circle {
-      position: relative;
-      flex-shrink: 0;
-      background-color: #d7b887;
-      background-image:
-        repeating-linear-gradient(
-          -8deg,
-          rgba(122, 82, 42, 0.16) 0px,
-          rgba(122, 82, 42, 0.16) 2px,
-          transparent 2px,
-          transparent 7px,
-          rgba(255, 244, 222, 0.22) 7px,
-          rgba(255, 244, 222, 0.22) 9px,
-          transparent 9px,
-          transparent 15px
-        ),
-        radial-gradient(circle at 30% 24%, #ecd4ab 0%, #cfa972 62%, #b48950 100%);
-      border: 2.5px solid #8f6332;
-      box-shadow:
-        0 10px 22px rgba(1, 20, 19, 0.62),
-        inset 0 2px 3px rgba(255, 247, 230, 0.65),
-        inset 0 -3px 5px rgba(84, 52, 22, 0.45);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
-    }
+        .wizard-celebrate {
+            animation: wizardCelebrate 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+            filter: drop-shadow(0 0 30px rgba(102, 255, 0, 0.95)) !important;
+        }
 
-    .wood-circle::before {
-      content: "";
-      position: absolute;
-      inset: 4px;
-      border-radius: 9999px;
-      border: 1px dashed rgba(92, 56, 24, 0.38);
-      pointer-events: none;
-    }
+        .wizard-shadow {
+            animation: wizardShadow 3.3s ease-in-out infinite;
+        }
 
-    .wood-circle:hover {
-      transform: translateY(-4px) scale(1.04);
-      border-color: #fff0a4;
-      box-shadow:
-        0 14px 28px rgba(1, 20, 19, 0.72),
-        0 0 20px rgba(255, 240, 164, 0.42),
-        inset 0 2px 3px rgba(255, 247, 230, 0.75);
-    }
+        .happy-eyes {
+            transform-origin: 100px 80px;
+            animation: happyBlink 4s infinite;
+        }
 
-    .carved-label {
-      position: relative;
-      z-index: 1;
-      color: #2f1b0a;
-      text-shadow:
-        0 1px 0 rgba(255, 244, 220, 0.72),
-        0 -0.5px 0 rgba(35, 18, 5, 0.35);
-    }
-  </style>
+        .num-pop {
+            display: inline-block;
+            animation: numberPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .reveal-enter {
+            animation: cardReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* حركة اهتزاز وقفز لصندوق الهدية لجذب الانتباه */
+        @keyframes giftWiggle {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            15% { transform: rotate(-7deg) scale(1.06); }
+            30% { transform: rotate(7deg) scale(1.08); }
+            45% { transform: rotate(-5deg) scale(1.05); }
+            60% { transform: rotate(5deg) scale(1.05); }
+            75% { transform: rotate(-2deg) scale(1.02); }
+        }
+
+        @keyframes giftLidPop {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            60% { transform: translateY(-28px) rotate(-14deg); opacity: 1; }
+            100% { transform: translateY(-42px) rotate(-20deg); opacity: 0; }
+        }
+
+        .gift-wiggle {
+            animation: giftWiggle 1.8s ease-in-out infinite;
+            filter: drop-shadow(0 0 18px rgba(102, 255, 0, 0.55));
+        }
+
+        .gift-wiggle:hover {
+            filter: drop-shadow(0 0 28px rgba(102, 255, 0, 0.85));
+        }
+
+        .gift-lid-opening {
+            animation: giftLidPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
 </head>
-<body class="forest-texture antialiased selection:bg-cream-gold/30 selection:text-cream-bright">
+<body class="flex flex-col items-center justify-between p-4 sm:p-6">
 
-  <!-- Automatic Celebratory Burst Stage -->
-  <div id="celebrationStage" aria-hidden="true">
-    <canvas id="burstCanvas"></canvas>
-    <div class="light-ray-sweep"></div>
-    <div class="shockwave-ring" style="--ring-dur: 1.2s; --ring-delay: 0s;"></div>
-    <div class="shockwave-ring" style="--ring-dur: 1.45s; --ring-delay: 0.22s;"></div>
-    <div class="shockwave-ring" style="--ring-dur: 1.55s; --ring-delay: 0.48s;"></div>
-  </div>
+    <!-- الهيدر العلوي: لوجو R00TX ACADEMY الدقيق + شارة البطاقة المعزولة -->
+    <header class="w-full max-w-md flex items-center justify-between bg-[#050505]/95 border border-[#66FF00]/45 px-4 py-2.5 rounded-2xl neon-box-glow backdrop-blur-sm">
+        <div class="flex items-center gap-2.5" dir="ltr">
+            <div id="brand-svg-logo" class="flex items-center gap-2.5 logo-glow">
+                <svg class="w-12 h-12 sm:w-14 sm:h-14 shrink-0" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M40 72 L40 53 L100 18 L145 44" stroke="#66FF00" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter"/>
+                    <path d="M160 66 L160 147 L100 182 L63 160" stroke="#66FF00" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter"/>
+                    <path d="M40 130 L40 147 L51 153" stroke="#66FF00" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter"/>
 
-  <!-- Full-bleed Forest Scene Wrapper -->
-  <div class="relative min-h-screen w-full overflow-x-hidden py-5 sm:py-8 px-2.5 sm:px-6">
+                    <line x1="150" y1="35" x2="165" y2="20" stroke="#66FF00" stroke-width="3.2" stroke-linecap="round"/>
+                    <line x1="48" y1="165" x2="33" y2="180" stroke="#66FF00" stroke-width="3.2" stroke-linecap="round"/>
 
-    <!-- Visible Forest Trees & Leaves Layer -->
-    <svg
-      aria-hidden="true"
-      class="pointer-events-none fixed inset-0 w-full h-full opacity-80 z-0"
-      viewBox="0 0 1000 1200"
-      preserveAspectRatio="xMidYMid slice"
-      fill="none"
-    >
-      <path d="M-30 1200 L-30 620 L45 500 L12 500 L82 370 L48 370 L118 220 L188 370 L154 370 L224 500 L191 500 L266 620 L266 1200 Z" fill="#052b23" />
-      <path d="M-15 1200 L-15 780 L38 690 L14 690 L64 590 L38 590 L88 480 L138 590 L112 590 L162 690 L138 690 L191 780 L191 1200 Z" fill="#07362b" />
+                    <path d="M56 56
+                             H82
+                             L100 79
+                             L118 56
+                             H144
+                             L116 100
+                             L144 144
+                             H118
+                             L100 121
+                             L82 144
+                             H56
+                             L84 100
+                             Z"
+                          fill="#66FF00" stroke="#66FF00" stroke-width="2" stroke-linejoin="miter"/>
 
-      <path d="M734 1200 L734 620 L809 500 L776 500 L846 370 L812 370 L882 220 L952 370 L918 370 L988 500 L955 500 L1030 620 L1030 1200 Z" fill="#052b23" />
-      <path d="M809 1200 L809 780 L862 690 L838 690 L888 590 L862 590 L912 480 L962 590 L936 590 L986 690 L962 690 L1015 780 L1015 1200 Z" fill="#07362b" />
+                    <path d="M88 52 L88 38 L78 29" stroke="#66FF00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="76" cy="27" r="4" fill="#66FF00"/>
 
-      <ellipse cx="145" cy="120" rx="28" ry="10" transform="rotate(-24 145 120)" fill="#166b48" />
-      <ellipse cx="215" cy="175" rx="22" ry="8" transform="rotate(18 215 175)" fill="#1b7d54" />
-      <ellipse cx="855" cy="135" rx="28" ry="10" transform="rotate(24 855 135)" fill="#166b48" />
-      <ellipse cx="785" cy="195" rx="22" ry="8" transform="rotate(-18 785 195)" fill="#1b7d54" />
-      <ellipse cx="170" cy="960" rx="26" ry="9" transform="rotate(15 170 960)" fill="#166b48" />
-      <ellipse cx="830" cy="980" rx="26" ry="9" transform="rotate(-15 830 980)" fill="#166b48" />
-    </svg>
+                    <path d="M114 52 L114 35 L128 22" stroke="#66FF00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="130" cy="20" r="4.5" fill="#66FF00"/>
 
-    <!-- Main Expedition Container -->
-    <main class="relative z-10 max-w-6xl mx-auto flex flex-col gap-6 sm:gap-9">
+                    <path d="M74 78 L54 78 L46 70" stroke="#66FF00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="44" cy="68" r="3.8" fill="#66FF00"/>
 
-      <!-- TOP: Clean Season Banner Image -->
-      <header class="w-full flex justify-center">
-        <div class="w-full max-w-4xl rounded-3xl overflow-hidden border-2 border-cream-gold/80 bg-forest-deep shadow-creamGlow">
-          <img
-            src="https://res.cloudinary.com/dkwgxew0/image/upload/f_auto,q_auto/new-theam"
-            alt="CIS XI Season Theme"
-            class="w-full h-48 sm:h-72 md:h-80 object-cover object-center block"
-          />
-        </div>
-      </header>
+                    <path d="M74 122 L54 122 L44 132 L22 132" stroke="#66FF00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="19" cy="132" r="4.5" fill="#66FF00"/>
 
-      <!-- MIDDLE: Narrow Winding Forest Trail + Typewriter + 10 Carved Wood Circles -->
-      <section aria-label="Winding Forest Trail" class="relative flex flex-row items-center justify-between gap-1.5 sm:gap-4 my-1">
+                    <path d="M88 148 L88 165 L73 179" stroke="#66FF00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="71" cy="181" r="4.5" fill="#66FF00"/>
 
-        <!-- Winding Adventurer Trail SVG -->
-        <svg
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-0 w-full h-full"
-          viewBox="0 0 1000 840"
-          preserveAspectRatio="none"
-          fill="none"
-        >
-          <defs>
-            <linearGradient id="windingPathGradient" x1="50%" y1="0%" x2="50%" y2="100%">
-              <stop offset="0%" stop-color="#fff1e6" stop-opacity="0.9" />
-              <stop offset="50%" stop-color="#fff0a4" stop-opacity="0.95" />
-              <stop offset="100%" stop-color="#e5cf9d" stop-opacity="0.9" />
-            </linearGradient>
-          </defs>
+                    <path d="M126 78 L148 78 L158 68 L178 68" stroke="#66FF00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="181" cy="68" r="4.5" fill="#66FF00"/>
 
-          <path
-            d="M 500 -10 C 425 115, 575 225, 500 355 C 425 485, 575 605, 500 850"
-            stroke="#03211b"
-            stroke-width="76"
-            stroke-linecap="round"
-            opacity="0.72"
-          />
-          <path
-            d="M 500 -10 C 425 115, 575 225, 500 355 C 425 485, 575 605, 500 850"
-            stroke="#e5cf9d"
-            stroke-width="46"
-            stroke-linecap="round"
-            opacity="0.28"
-          />
-          <path
-            d="M 500 -10 C 425 115, 575 225, 500 355 C 425 485, 575 605, 500 850"
-            stroke="url(#windingPathGradient)"
-            stroke-width="52"
-            stroke-linecap="round"
-            opacity="0.18"
-          />
-          <path
-            d="M 500 -10 C 425 115, 575 225, 500 355 C 425 485, 575 605, 500 850"
-            stroke="#fff0a4"
-            stroke-width="2.5"
-            stroke-dasharray="9 9"
-            stroke-linecap="round"
-            opacity="0.9"
-          />
-        </svg>
+                    <path d="M126 122 L146 122 L156 132" stroke="#66FF00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="158" cy="134" r="4" fill="#66FF00"/>
+                </svg>
 
-        <!-- LEFT SIDE: 5 Carved Wood Circles -->
-        <div
-          aria-label="Left Technical Circles"
-          class="relative z-20 w-[5.5rem] sm:w-36 md:w-44 shrink-0 flex flex-col justify-between gap-4 sm:gap-7 py-3"
-        >
-          <div class="wood-circle self-start sm:ml-2 w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
-              Cyber<br />Security
-            </span>
-          </div>
+                <svg class="h-10 sm:h-11 w-auto" viewBox="0 0 218 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g stroke="#66FF00" stroke-width="2.1" stroke-linejoin="miter" stroke-linecap="square">
+                        <path d="M4 34 V8 H26 C31 8 33 11 33 15 C33 19 31 22 26 22 H13 V34 H4 Z"/>
+                        <path d="M13 14 V17 H24 C25.5 17 26.5 16.3 26.5 15.5 C26.5 14.7 25.5 14 24 14 H13 Z"/>
+                        <path d="M21 22 L33 34 H23 L14 24"/>
+                        <path d="M43 8 H68 V34 H43 V8 Z"/>
+                        <path d="M51 14 V28 H60 V14 H51 Z"/>
+                        <circle cx="55.5" cy="21" r="1.3" fill="#66FF00"/>
+                        <path d="M78 8 H103 V34 H78 V8 Z"/>
+                        <path d="M86 14 V28 H95 V14 H86 Z"/>
+                        <circle cx="90.5" cy="21" r="1.3" fill="#66FF00"/>
+                        <path d="M112 8 H141 V14 H131 V34 H122 V14 H112 V8 Z"/>
+                        <path d="M149 8 H159 L166 17 L173 8 H183 L172 21 L184 34 H174 L166 25 L158 34 H148 L160 21 L149 8 Z"/>
+                    </g>
 
-          <div class="wood-circle self-end sm:mr-1 w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
-              Frontend
-            </span>
-          </div>
-
-          <div class="wood-circle self-start w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
-              Backend
-            </span>
-          </div>
-
-          <div class="wood-circle self-end sm:mr-2 w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
-              UI-UX
-            </span>
-          </div>
-
-          <div class="wood-circle self-start sm:ml-3 w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
-              AI &amp; Data<br />Science
-            </span>
-          </div>
+                    <g stroke="#66FF00" stroke-width="1.55" stroke-linejoin="miter" stroke-linecap="square">
+                        <path d="M4 60 L13 43 H21 L30 60 H23.5 L21.8 56.5 H12.2 L10.5 60 H4 Z"/>
+                        <path d="M14.5 52 H19.5 L17 47 L14.5 52 Z"/>
+                        <path d="M54 47.5 V43 H36 V60 H54 V55.5 H42 V47.5 H54 Z"/>
+                        <path d="M60 60 L69 43 H77 L86 60 H79.5 L77.8 56.5 H68.2 L66.5 60 H60 Z"/>
+                        <path d="M70.5 52 H75.5 L73 47 L70.5 52 Z"/>
+                        <path d="M93 43 H108 C113 43 116 46.5 116 51.5 C116 56.5 113 60 108 60 H93 V43 Z"/>
+                        <path d="M99 47.5 V55.5 H106.5 C109 55.5 110 54 110 51.5 C110 49 109 47.5 106.5 47.5 H99 Z"/>
+                        <path d="M123 43 H141 V47 H129 V49.5 H139 V53.5 H129 V56 H141 V60 H123 V43 Z"/>
+                        <path d="M148 60 V43 H155 L161 52 L167 43 H174 V60 H168 V50.5 L161 59.5 L154 50.5 V60 H148 Z"/>
+                        <path d="M180 43 H187 L193 50.5 L199 43 H206 L196 54.5 V60 H190 V54.5 L180 43 Z"/>
+                    </g>
+                </svg>
+            </div>
         </div>
 
-        <!-- CENTER NARROW WINDING TRAIL: Typewriter Writing Along the Trail -->
-        <div class="relative z-30 flex-1 min-w-[8.8rem] max-w-[13rem] sm:max-w-xs md:max-w-sm mx-0.5 sm:mx-4 py-8 sm:py-14 flex items-center justify-center">
-          <div class="w-full px-2.5 sm:px-5 py-4 sm:py-6 rounded-3xl bg-[#042422]/90 border border-cream-gold/55 shadow-[0_10px_30px_rgba(0,0,0,0.65)] text-center">
-            <p class="text-[12px] sm:text-base md:text-lg font-bold text-cream-bright leading-relaxed tracking-wide">
-              <span id="trailTypewriter">Congratulations on reaching this stage! Team CIS welcomes you, and to continue your journey with us, head down the trail and solve your task.</span><span class="type-caret" aria-hidden="true"></span>
-            </p>
-          </div>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#66FF00]/15 border border-[#66FF00]/45 text-[#66FF00] font-bold text-xs sm:text-sm shrink-0 select-none">
+            <span class="w-2 h-2 rounded-full bg-[#66FF00] animate-ping"></span>
+            <span id="question-badge" dir="ltr" class="font-mono-tech font-bold text-sm">CARD #01</span>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="w-full max-w-md flex-1 flex flex-col items-center justify-center my-2">
+
+        <!-- شخصية شبح الساحر -->
+        <div class="relative flex flex-col items-center justify-center my-1 select-none w-full">
+            <div id="wizard-mascot" class="wizard-excited relative w-44 h-48 sm:w-48 sm:h-52 flex items-center justify-center">
+                <svg viewBox="0 0 200 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="wizardCloakGrad" x1="25%" y1="0%" x2="80%" y2="100%">
+                            <stop offset="0%" stop-color="#b4ff78"/>
+                            <stop offset="45%" stop-color="#66FF00"/>
+                            <stop offset="100%" stop-color="#289c00"/>
+                        </linearGradient>
+                        <linearGradient id="cloakInnerShadow" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#38a800"/>
+                            <stop offset="100%" stop-color="#174d00"/>
+                        </linearGradient>
+                        <radialGradient id="faceVoid" cx="50%" cy="48%" r="55%">
+                            <stop offset="0%" stop-color="#020302"/>
+                            <stop offset="78%" stop-color="#070d07"/>
+                            <stop offset="100%" stop-color="#132913"/>
+                        </radialGradient>
+                    </defs>
+
+                    <path d="M72 135 C52 152, 30 165, 18 173 C36 184, 62 184, 86 176 Z" fill="url(#cloakInnerShadow)"/>
+
+                    <path d="M106 10
+                             C120 12, 128 22, 122 30
+                             C118 35, 126 38, 134 48
+                             C147 64, 148 92, 127 109
+                             C121 114, 120 119, 124 126
+                             C134 143, 152 168, 172 186
+                             C152 194, 136 186, 120 192
+                             C104 198, 92 188, 76 194
+                             C56 200, 34 192, 20 180
+                             C40 165, 62 142, 74 125
+                             C79 118, 78 114, 72 109
+                             C51 92, 52 64, 66 47
+                             C78 32, 92 12, 106 10 Z" 
+                          fill="url(#wizardCloakGrad)" stroke="#ccffaa" stroke-width="2.2" stroke-linejoin="round"/>
+
+                    <path d="M100 48
+                             C121 48, 134 62, 133 80
+                             C132 97, 118 106, 100 106
+                             C82 106, 68 97, 67 80
+                             C66 62, 79 48, 100 48 Z" 
+                          fill="url(#faceVoid)" stroke="#359900" stroke-width="2.2"/>
+
+                    <path d="M75 112 Q100 124 125 112" stroke="#186100" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="0.85"/>
+                    <path d="M79 117 Q100 128 121 117" stroke="#c8ff9e" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.55"/>
+
+                    <path d="M118 128 C128 148, 140 170, 151 187" stroke="#1e7500" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+                    <path d="M82 128 C72 148, 60 170, 48 188" stroke="#1e7500" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+                    <path d="M100 132 C100 154, 98 174, 96 191" stroke="#1e7500" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.35"/>
+
+                    <g class="happy-eyes">
+                        <path d="M81 80 Q89 69 97 80" stroke="#66FF00" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+                        <path d="M103 80 Q111 69 119 80" stroke="#66FF00" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+                    </g>
+
+                    <circle cx="158" cy="70" r="2.8" fill="#66FF00" opacity="0.85"/>
+                    <circle cx="42" cy="84" r="2.4" fill="#66FF00" opacity="0.75"/>
+                    <path d="M150 42 L152 46 L156 48 L152 50 L150 54 L148 50 L144 48 L148 46 Z" fill="#b8ff85" opacity="0.9"/>
+                </svg>
+            </div>
+
+            <div class="wizard-shadow w-28 h-3.5 bg-[#66FF00]/30 rounded-full blur-sm -mt-2"></div>
+
+            <div id="countdown-panel" class="mt-3 flex flex-col items-center justify-center bg-[#0b120b] border-2 border-[#66FF00]/65 px-8 py-3.5 rounded-3xl neon-box-glow min-w-[230px]">
+                <span class="text-lg sm:text-xl font-extrabold text-white tracking-wide mb-1">
+                    جاهز يا هاكر؟ 👀
+                </span>
+                <div id="countdown-number" dir="ltr" class="font-mono-tech text-5xl sm:text-6xl font-black text-[#66FF00] neon-text-glow leading-none py-1">
+                    3
+                </div>
+            </div>
+
+            <div id="revealed-banner" class="hidden mt-3 bg-[#66FF00]/15 border border-[#66FF00]/60 text-[#66FF00] px-6 py-2 rounded-2xl font-extrabold text-base sm:text-lg neon-box-glow">
+                تادااا! ✨ تم فك الشفرة:
+            </div>
         </div>
 
-        <!-- RIGHT SIDE: 5 Carved Wood Circles -->
-        <div
-          aria-label="Right Technical Circles"
-          class="relative z-20 w-[5.5rem] sm:w-36 md:w-44 shrink-0 flex flex-col justify-between gap-4 sm:gap-7 py-3"
-        >
-          <div class="wood-circle self-end sm:mr-2 w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
-              Game<br />Development
-            </span>
-          </div>
+        <!-- بطاقة الإجابة الغنية والمفصلة -->
+        <div id="answer-card" class="hidden w-full mt-3 bg-[#0a0f0a] border-2 border-[#66FF00] rounded-3xl p-5 neon-box-glow">
+            <div class="flex items-center justify-between border-b border-[#66FF00]/20 pb-2.5 mb-3.5">
+                <span id="card-title-label" class="text-xs font-bold text-[#66FF00] flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-[#66FF00]"></span>
+                    إجابة بطاقة #01
+                </span>
+                <span dir="ltr" class="font-mono-tech text-xs text-[#66FF00]/80 tracking-widest">DECRYPTED</span>
+            </div>
 
-          <div class="wood-circle self-start sm:ml-1 w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
-              Cloud<br />Computing
-            </span>
-          </div>
-
-          <div class="wood-circle self-end w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
-              Flutter
-            </span>
-          </div>
-
-          <div class="wood-circle self-start sm:ml-2 w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
-              Computer<br />Science
-            </span>
-          </div>
-
-          <div class="wood-circle self-end sm:mr-3 w-[5.15rem] h-[5.15rem] sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center text-center p-1.5 sm:p-2">
-            <span class="carved-label font-display text-[9.5px] sm:text-xs md:text-sm font-extrabold leading-snug tracking-wide">
-              Business<br />Analysis
-            </span>
-          </div>
+            <div id="rich-answer-container" class="space-y-3"></div>
         </div>
 
-      </section>
+        <!-- قسم صندوق الهدية التفاعلي -->
+        <div id="gift-section" class="hidden w-full mt-4">
+            <div id="gift-closed-box" onclick="openGiftBox()" role="button" tabindex="0" aria-label="افتح صندوق الهدية"
+                 class="cursor-pointer select-none bg-gradient-to-b from-[#0d170d] to-[#070b07] border-2 border-dashed border-[#66FF00]/75 hover:border-[#66FF00] rounded-3xl p-5 flex flex-col items-center justify-center text-center neon-box-glow transition-all active:scale-95">
+                
+                <div class="gift-wiggle w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center mb-2">
+                    <svg viewBox="0 0 140 140" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="boxBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#172e17"/>
+                                <stop offset="100%" stop-color="#091409"/>
+                            </linearGradient>
+                            <linearGradient id="neonRibbon" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#b4ff78"/>
+                                <stop offset="50%" stop-color="#66FF00"/>
+                                <stop offset="100%" stop-color="#2ea800"/>
+                            </linearGradient>
+                        </defs>
 
-      <!-- BOTTOM: Dynamic Task Button -->
-      <footer class="relative z-20 w-full flex flex-col items-center text-center pt-2 pb-8 px-3">
-        <a
-          id="solveTaskButton"
-          href="https://tally.so/r/Z9aA50"
-          class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-cream-gold hover:bg-cream-bright active:scale-[0.99] text-forest-deep font-display font-extrabold text-sm sm:text-base tracking-wide shadow-creamGlow transition-all"
-        >
-          <span>Click to Solve Your Task</span>
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-          </svg>
-        </a>
-      </footer>
+                        <rect x="28" y="60" width="84" height="62" rx="10" fill="url(#boxBodyGrad)" stroke="#66FF00" stroke-width="3"/>
+                        <rect x="61" y="60" width="18" height="62" fill="url(#neonRibbon)"/>
+                        <rect x="28" y="60" width="84" height="7" fill="#000000" opacity="0.45"/>
+
+                        <g id="gift-lid-group">
+                            <rect x="22" y="43" width="96" height="19" rx="7" fill="url(#boxBodyGrad)" stroke="#66FF00" stroke-width="3"/>
+                            <rect x="61" y="43" width="18" height="19" fill="url(#neonRibbon)"/>
+                            <path d="M70 43 C54 22, 34 26, 42 41 C46 47, 61 44, 70 43 Z" fill="url(#neonRibbon)" stroke="#ccffaa" stroke-width="1.5"/>
+                            <path d="M70 43 C86 22, 106 26, 98 41 C94 47, 79 44, 70 43 Z" fill="url(#neonRibbon)" stroke="#ccffaa" stroke-width="1.5"/>
+                            <circle cx="70" cy="42" r="6.5" fill="#b4ff78" stroke="#184d00" stroke-width="2"/>
+                        </g>
+
+                        <circle cx="18" cy="36" r="2.5" fill="#66FF00"/>
+                        <circle cx="122" cy="34" r="3" fill="#66FF00"/>
+                        <circle cx="125" cy="85" r="2" fill="#b4ff78"/>
+                    </svg>
+                </div>
+
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#66FF00]/15 text-[#66FF00] text-xs font-bold mb-1.5">
+                    <span>مكافأة الهاكر</span>
+                    <span>🎁</span>
+                </span>
+                <p class="text-base sm:text-lg font-extrabold text-white">
+                    عندك هدية يا هاكر! اضغط افتح الصندوق 🎁
+                </p>
+                <span class="text-xs text-gray-400 mt-1">اضغط على الصندوق لكشف الخصم الخاص بكارتك</span>
+            </div>
+
+            <div id="gift-opened-card" class="hidden bg-gradient-to-b from-[#0f1f0f] to-[#080d08] border-2 border-[#66FF00] rounded-3xl p-5 text-center neon-box-glow">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#66FF00]/20 border border-[#66FF00]/50 text-[#66FF00] text-xs font-extrabold mb-2.5">
+                    <span>🎉 مبروك يا هاكر!</span>
+                </div>
+
+                <h3 id="discount-headline" class="text-xl sm:text-2xl font-black text-white leading-snug mb-1.5">
+                    ليك خصم <span class="text-[#66FF00] neon-text-glow">30%</span> على كورسات R00TX Academy!
+                </h3>
+
+                <p class="text-xs sm:text-sm text-gray-300 mb-4">
+                    استخدم اللينك الخاص بكارتك دلوقتي لتفعيل الخصم فوراً
+                </p>
+
+                <a id="reward-link-btn" href="https://academy.rootx.solutions/courses/web-application-security?ref=ry_a_da1" target="_blank" rel="noopener noreferrer"
+                   class="w-full inline-flex items-center justify-center gap-2 bg-[#66FF00] hover:bg-[#7aff1a] text-[#050505] font-black text-base sm:text-lg py-3.5 px-5 rounded-2xl shadow-[0_0_22px_rgba(102,255,0,0.45)] transition-transform active:scale-95">
+                    <span>احصل على الخصم الآن 🚀</span>
+                </a>
+
+                <div class="mt-3 flex items-center justify-between gap-2 bg-[#050805] border border-[#66FF00]/30 rounded-xl px-3 py-2">
+                    <span id="reward-url-display" dir="ltr" class="font-mono-tech text-xs text-[#66FF00]/90 truncate">
+                        https://academy.rootx.solutions/courses/web-application-security?ref=ry_a_da1
+                    </span>
+                    <button type="button" onclick="copyRewardLink()" id="copy-link-btn"
+                            class="shrink-0 px-2.5 py-1 rounded-lg bg-[#66FF00]/15 hover:bg-[#66FF00]/25 border border-[#66FF00]/40 text-[#66FF00] text-[11px] font-bold transition cursor-pointer">
+                        نسخ اللينك 📋
+                    </button>
+                </div>
+            </div>
+        </div>
 
     </main>
-  </div>
 
-  <script>
-    /**
-     * All 9 Tally Task Form Links mapped cleanly
-     */
-    const TRACK_LINKS = {
-      "frontend": "https://tally.so/r/Z9aA50",
-      "ui-ux": "https://tally.so/r/4arYXb",
-      "uiux": "https://tally.so/r/4arYXb",
-      "backend": "https://tally.so/r/jePrDR",
-      "ai & data science": "https://tally.so/r/rDPQyM",
-      "ai and data science": "https://tally.so/r/rDPQyM",
-      "ai": "https://tally.so/r/rDPQyM",
-      "game development": "https://tally.so/r/PRONjQ",
-      "game": "https://tally.so/r/PRONjQ",
-      "cybersecurity": "https://tally.so/r/Nqox5G",
-      "cyber": "https://tally.so/r/Nqox5G",
-      "flutter": "https://tally.so/r/OQGZ1K",
-      "cloud computing": "https://tally.so/r/VpJaEa",
-      "cloud": "https://tally.so/r/VpJaEa",
-      "computer science": "https://tally.so/r/Kp1AbA",
-      "cs": "https://tally.so/r/Kp1AbA"
-    };
+    <footer class="w-full max-w-md flex flex-col items-center gap-2 pt-3 pb-1">
+        <button onclick="startCountdown()" class="px-4 py-1.5 rounded-full bg-[#0d140d] hover:bg-[#162416] border border-[#66FF00]/35 text-[#66FF00]/85 hover:text-[#66FF00] text-xs font-bold transition cursor-pointer">
+            إعادة العرض ↻
+        </button>
+        <p dir="ltr" class="font-mono-tech text-[11px] text-gray-500">R00TX ACADEMY // CYBER SECURITY EVENT</p>
+    </footer>
 
-    function applyTrackUrlFromQuery() {
-      const btn = document.getElementById("solveTaskButton");
-      if (!btn) return;
+    <script>
+        const quizData = {
+            "1": {
+                type: "compare",
+                left: { term: "HTTP", badge: "بدون تشفير", tone: "warn", desc: "بينقل الداتا من غير تشفير (Plaintext)، وأي حد على الشبكة يقدر يشوف البيانات وهي ماشية." },
+                right: { term: "HTTPS", badge: "مشفر SSL/TLS", tone: "pro", desc: "بينقل الداتا بشكل مشفر بالكامل ومؤمّن لحماية كلمات المرور وبيانات المستخدمين." },
+                tip: "دايماً اتأكد من علامة القفل ووجود HTTPS قبل ما تكتب أي باسورد أو بيانات حساسة! 🔒",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=ry_a_da1",
+                discount: "30%"
+            },
+            "2": {
+                type: "compare",
+                left: { term: "IP Address", badge: "عنوان منطقي", tone: "info", desc: "بيعرف الجهاز على الشبكة عشان البيانات توصل له، وبيتغير حسب الشبكة اللي إنت متصل بيها." },
+                right: { term: "MAC Address", badge: "عنوان فيزيائي", tone: "pro", desc: "العنوان الفيزيائي الفريد (Hardware ID) المحروق على كارت الشبكة ومش بيتغير في الأصل." },
+                tip: "تقدر تعتبر الـ MAC زي بصمة صباعك الثابتة، والـ IP زي عنوان بيتك اللي ممكن يتغير لو نقلت! 🏠",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=ry_a_da1",
+                discount: "30%"
+            },
+            "3": {
+                type: "hero",
+                heroTerm: "ARP",
+                subtitle: "Address Resolution Protocol",
+                desc: "هو البروتوكول المسؤول عن ترجمة وتحويل الـ IP Address إلى MAC Address داخل الشبكة المحلية (LAN) عشان الأجهزة تقدر تتواصل فعلياً.",
+                tip: "بسبب ثقة ARP العمياء في الأجهزة، المهاجمين بيستغلوه في هجمات ARP Spoofing للتنصت على الشبكة! 🕵️",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=ry_a_da1",
+                discount: "30%"
+            },
+            "4": {
+                type: "compare",
+                left: { term: "TCP", badge: "موثوق 100%", tone: "pro", desc: "بيضمن وصول الداتا كاملة وبالترتيب الصحيح، ولو باكت ضاعت بيعيد إرسالها تاني." },
+                right: { term: "UDP", badge: "سريع جداً", tone: "info", desc: "أسرع بكتير لأنه بيبعت الداتا علطول من غير ما يستنى تأكيد وصول، مثالي للبث المباشر والألعاب." },
+                tip: "تحميل الملفات وتصفح المواقع بيستخدم TCP، إنما مكالمات الفيديو والـ Gaming بتستخدم UDP! ⚡",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=rya_d_a2",
+                discount: "40%"
+            },
+            "5": {
+                type: "hero",
+                heroTerm: "3 خطوات",
+                subtitle: "TCP 3-Way Handshake",
+                desc: "الاتصال في TCP بيتم على 3 مراحل متتالية للتأكد إن الطرفين جاهزين لتبادل البيانات: (1) SYN ➔ (2) SYN-ACK ➔ (3) ACK.",
+                tip: "لو مهاجم بعت آلاف طلبات SYN من غير ما يكمل الخطوة التالتة، ده بيعمل هجوم SYN Flood الشهير! 🌊",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=rya_d_a2",
+                discount: "40%"
+            },
+            "6": {
+                type: "hero",
+                heroTerm: "DNS",
+                subtitle: "Domain Name System",
+                desc: "بيشتغل كأنه دليل تليفونات الإنترنت؛ بيحول اسم الموقع السهل (زي google.com) لـ IP Address يفهمه الكمبيوتر والسيرفرات.",
+                tip: "الـ DNS غالباً بيشتغل على Port 53، وأي تلاعب فيه ممكن يوجه الضحية لموقع مزيف! 🌐",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=rya_d_a2",
+                discount: "40%"
+            },
+            "7": {
+                type: "compare",
+                left: { term: "Public IP", badge: "على الإنترنت", tone: "pro", desc: "عنوانك الفريد على شبكة الإنترنت العالمية اللي بتتواصل بيه مع المواقع والسيرفرات الخارجية." },
+                right: { term: "Private IP", badge: "داخل الشبكة", tone: "info", desc: "عنوانك الداخلي جوه الشبكة المحلية (زي راوتر البيت أو الشركة) ومحدش يشوفه من بره مباشرة." },
+                tip: "الراوتر بيستخدم تقنية اسمها NAT عشان يترجم الـ Private IP بتاعك لـ Public IP لما تطلع للإنترنت! 🔄",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=rya_d_a2",
+                discount: "40%"
+            },
+            "8": {
+                type: "compare",
+                left: { term: "Switch", badge: "شبكة واحدة", tone: "info", desc: "بيوصل الأجهزة ببعض داخل نفس الشبكة المحلية (LAN) وبيوجه البيانات باستخدام الـ MAC Address." },
+                right: { term: "Router", badge: "ربط الشبكات", tone: "pro", desc: "بيوصل شبكات مختلفة ببعض (زي شبكتك بالإنترنت) وبيختار أفضل مسار للبيانات عبر الـ IP." },
+                tip: "الراوتر اللي في بيتك هو في الحقيقة جهاز مدمج فيه Router و Switch و Access Point مع بعض! 📡",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=ry_a_da1",
+                discount: "30%"
+            },
+            "9": {
+                type: "hero",
+                heroTerm: "DHCP",
+                subtitle: "Dynamic Host Configuration Protocol",
+                desc: "بروتوكول بيوزع عناوين الـ IP Address وإعدادات الشبكة (زي الـ Gateway و DNS) على الأجهزة المتصلة بشكل تلقائي بمجرد دخولها الشبكة.",
+                tip: "من غير DHCP كنت هتضطر تكتب الـ IP بإيدك كل مرة تتصل فيها بشبكة Wi-Fi جديدة! ⚙️",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=ry_a_da1",
+                discount: "30%"
+            },
+            "10": {
+                type: "hero",
+                heroTerm: "Port 80",
+                subtitle: "HTTP Default Port",
+                desc: "المنفذ الافتراضي اللي بيستخدمه بروتوكول HTTP لنقل صفحات الويب غير المشفرة بين المتصفح والسيرفر.",
+                tip: "أما النسخة المشفرة الآمنة HTTPS فبتشتغل على المنفذ الافتراضي Port 443! 🔐",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=ry_a_da1",
+                discount: "30%"
+            },
+            "11": {
+                type: "hero",
+                heroTerm: "Port 22",
+                subtitle: "SSH (Secure Shell)",
+                desc: "المنفذ الافتراضي لبروتوكول SSH اللي بيسمح لمديري الأنظمة بالتحكم في السيرفرات عن بُعد عبر قناة مشفرة بالكامل.",
+                tip: "أول حاجة بيعملها أي Penetration Tester لما يلاقي Port 22 مفتوح هي فحص إعداداته والتأكد من قوة كلمات المرور! 🖥️",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=ry_a_da1",
+                discount: "30%"
+            },
+            "12": {
+                type: "hero",
+                heroTerm: "Network",
+                subtitle: "شبكة الحاسوب",
+                desc: "مجموعة من الأجهزة (كمبيوترات، سيرفرات، موبايلات) متصلة ببعض سلكياً أو لاسلكياً عشان تتبادل البيانات وتشارك الموارد والخدمات.",
+                tip: "الإنترنت نفسه هو أكبر Network في العالم بيربط ملايين الشبكات الصغيرة ببعض! 🌍",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=ry_a_da1",
+                discount: "30%"
+            },
+            "13": {
+                type: "hero",
+                heroTerm: "Firewall",
+                subtitle: "جدار الحماية الأمني",
+                desc: "نظام حماية بيراقب ويتحكم في حركة البيانات الداخلة والخارجة من الشبكة بناءً على قواعد أمنية محددة، وبيمنع أي اتصال مشبوه أو غير مسموح بيه.",
+                tip: "الـ Firewall هو خط الدفاع الأول للشبكة، بس ما يغنيش عن تحديث الأنظمة وتأمين التطبيقات! 🛡️",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=rya_d_a2",
+                discount: "40%"
+            },
+            "14": {
+                type: "compare",
+                left: { term: "Stored XSS", badge: "مخزّنة في الموقع", tone: "warn", desc: "الكود الخبيث بيتحفظ في قاعدة بيانات الموقع (زي كومنت أو بوست) وبيتنفذ عند كل مستخدم يفتح الصفحة." },
+                right: { term: "Reflected XSS", badge: "منعكسة في الرابط", tone: "info", desc: "الكود بيتبعت جوه رابط ملغم وبينعكس في الـ Response فوراً من غير ما يتخزن في السيرفر." },
+                tip: "الـ Stored XSS أخطر بكتير لأنها بتصيب عدد ضخم من الزوار تلقائياً من غير ما يحتاجوا يضغطوا على رابط غريب! ⚠️",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=rya_d_a2",
+                discount: "40%"
+            },
+            "15": {
+                type: "hero",
+                heroTerm: "IDOR",
+                subtitle: "Insecure Direct Object Reference",
+                desc: "ثغرة أمنية خطيرة بتحصل لما التطبيق يعتمد على رقم أو ID في الرابط أو الطلب من غير ما يتأكد من صلاحية المستخدم، فيقدر يشوف بيانات غيره بمجرد تغيير الرقم!",
+                tip: "مثال كلاسيكي: تغير user_id=101 لـ user_id=102 وتلاقي بيانات حساب شخص تاني فتحت قدامك! 🔓",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=rya_d_a2",
+                discount: "40%"
+            },
+            "16": {
+                type: "hero",
+                heroTerm: "Authentication",
+                subtitle: "التحقق من الهوية (AuthN)",
+                desc: "عملية التأكد من هوية المستخدم الحقيقية قبل السماح له بالدخول للنظام، زي إدخال اليوزرنيم والباسورد أو البصمة ورمز التحقق (2FA).",
+                tip: "باختصار: الـ Authentication بيجاوب على سؤال «إنت مين؟»! 🪪",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=rya_d_a2",
+                discount: "40%"
+            },
+            "17": {
+                type: "hero",
+                heroTerm: "Authorization",
+                subtitle: "تحديد الصلاحيات (AuthZ)",
+                desc: "تحديد الصلاحيات والموارد اللي مسموح للمستخدم يوصل ليها أو ينفذها بعد ما يتم التأكد من هويته (مثلاً مستخدم عادي vs Admin).",
+                tip: "باختصار: الـ Authorization بيجاوب على سؤال «مسموحلك تعمل إيه؟»! 🔑",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=rya_d_a2",
+                discount: "40%"
+            },
+            "18": {
+                type: "compare",
+                left: { term: "401 Unauthorized", badge: "سجّل دخول الأول", tone: "info", desc: "معناها إنك لسه مجهول الهوية ومحتاج تعمل Authentication (تسجيل دخول) عشان تكمل." },
+                right: { term: "403 Forbidden", badge: "ممنوع الوصول", tone: "warn", desc: "معناها إن السيرفر عارف إنت مين فعلاً، لكن معندكش صلاحية (Authorization) تدخل الصفحة دي." },
+                tip: "401 باب مقفول معاكش مفتاحه، أما 403 فالباب عليه حارس عارفك بس بيقولك ممنوع الدخول! 🚫",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=rya_d_a2",
+                discount: "40%"
+            },
+            "19": {
+                type: "hero",
+                heroTerm: "Cookies",
+                subtitle: "ملفات تعريف الارتباط",
+                desc: "ملفات نصية صغيرة الموقع بيحفظها في متصفحك عشان يفتكر بياناتك وحالة تسجيل الدخول (Session) وتفضيلاتك في كل صفحة تزورها.",
+                tip: "عشان كده سرقة الـ Session Cookie بتخلي الهاكر يدخل حسابك من غير ما يحتاج الباسورد! 🍪",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=rya_d_a3",
+                discount: "50%"
+            },
+            "20": {
+                type: "compare",
+                left: { term: "GET", badge: "جلب البيانات", tone: "info", desc: "بيستخدم لطلب وعرض البيانات من السيرفر، والبيانات المبعوتة بتظهر بوضوح في شريط الرابط (URL)." },
+                right: { term: "POST", badge: "إرسال البيانات", tone: "pro", desc: "بيستخدم لإرسال بيانات جديدة أو حساسة للسيرفر (زي فورم تسجيل الدخول) جوه جسم الطلب (Body)." },
+                tip: "أبداً ما تبعتش باسورد أو بيانات سرية في GET Request عشان ما تتحفظش في سجل المتصفح والـ Logs! 📨",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=rya_d_a3",
+                discount: "50%"
+            },
+            "21": {
+                type: "compare",
+                left: { term: "Website", badge: "محتوى للعرض", tone: "info", desc: "موقع غالباً بيعرض معلومات ومحتوى ثابت أو مقالات للقراءة والتصفح بدون تفاعل معقد." },
+                right: { term: "Web Application", badge: "تطبيق تفاعلي", tone: "pro", desc: "برنامج متكامل بيشتغل على المتصفح ويتيح للمستخدم تسجيل الدخول وتنفيذ عمليات ومعالجة بيانات." },
+                tip: "مدونة الأخبار تعتبر Website، أما فيسبوك ومنصة R00TX Academy فهما Web Applications! 💻",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=rya_d_a3",
+                discount: "50%"
+            },
+            "22": {
+                type: "hero",
+                heroTerm: "Vulnerability",
+                subtitle: "ثغرة أمنية",
+                desc: "نقطة ضعف أو خطأ في تصميم أو برمجة النظام أو إعداداته، ممكن يستغلها المهاجم لاختراق النظام أو الوصول لبيانات غير مصرح بيها.",
+                tip: "اكتشاف الـ Vulnerabilities وإصلاحها قبل المهاجمين هو جوهر شغل الـ Ethical Hackers! 🔍",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=rya_d_a3",
+                discount: "50%"
+            },
+            "23": {
+                type: "hero",
+                heroTerm: "Malware",
+                subtitle: "Malicious Software",
+                desc: "مصطلح شامل لأي برنامج ضار أو خبيث مصمم خصيصاً لإيذاء الأجهزة، تعطيل الأنظمة، التجسس، أو سرقة البيانات (زي الفيروسات والتروجان).",
+                tip: "الـ Malware دايماً محتاج طريقة يدخل بيها الجهاز، وأشهر طريقة هي الروابط والمرفقات المزيفة! 🦠",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=ry_a_da1",
+                discount: "30%"
+            },
+            "24": {
+                type: "hero",
+                heroTerm: "API",
+                subtitle: "Application Programming Interface",
+                desc: "واجهة برمجية بتشتغل كوسيط أو جسر تواصل بيسمح لبرامج وأنظمة مختلفة تتكلم مع بعض وتتبادل البيانات والخدمات بسهولة.",
+                tip: "تأمين الـ APIs بقى من أهم مجالات الـ Bug Bounty والـ Pentesting حالياً لأن أغلب الموبايل آبس بتعتمد عليها! 🔌",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=ry_a_da1",
+                discount: "30%"
+            },
+            "25": {
+                type: "hero",
+                heroTerm: "Phishing",
+                subtitle: "التصيد الاحتيالي",
+                desc: "هجوم هندسة اجتماعية بيحاول فيه المهاجم خداع الضحية برسالة أو إيميل أو صفحة تسجيل دخول مزيفة شبه الأصلية لسرقة الباسورد أو بيانات الفيزا.",
+                tip: "أقوى أنظمة التشفير في العالم ممكن تتكسر بضغطة زر واحدة على رابط Phishing مخادع! 🎣",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=rya_d_a3",
+                discount: "50%"
+            },
+            "26": {
+                type: "compare",
+                left: { term: "Reconnaissance", badge: "استكشاف عام", tone: "info", desc: "مرحلة جمع معلومات عامة وأولية عن الهدف (زي الدومينات، الـ IPs، والتقنيات المستخدمة)." },
+                right: { term: "Enumeration", badge: "تفاصيل دقيقة", tone: "pro", desc: "مرحلة أعمق بنستخرج فيها تفاصيل محددة عن الخدمات، البورتات المفتوحة، وأسماء المستخدمين." },
+                tip: "كل ما تقضي وقت أطول في الـ Recon والـ Enumeration، كل ما تلاقي ثغرات محدش غيرك شافها! 🧭",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=rya_d_a3",
+                discount: "50%"
+            },
+            "27": {
+                type: "compare",
+                left: { term: "Active Recon", badge: "تفاعل مباشر", tone: "warn", desc: "تفاعل واتصال مباشر مع سيرفرات الهدف (زي فحص البورتات بـ Nmap) — أسرع وأدق لكنه بيسيب أثر في الـ Logs." },
+                right: { term: "Passive Recon", badge: "بدون لمس الهدف", tone: "pro", desc: "جمع معلومات من مصادر عامة مفتوحة (OSINT) من غير أي اتصال مباشر بالهدف، فبيكون خفي تماماً." },
+                tip: "الهاكر المحترف دايماً بيبدأ بـ Passive Recon قبل ما يبعت باكت واحدة مباشرة للهدف! 🥷",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=rya_d_a3",
+                discount: "50%"
+            },
+            "28": {
+                type: "compare",
+                left: { term: "Exploit", badge: "طريقة الاختراق", tone: "info", desc: "الكود أو الأسلوب اللي بيستغل الثغرة الأمنية عشان يكسر الحماية ويوصل للنظام." },
+                right: { term: "Payload", badge: "الجزء المنفّذ", tone: "warn", desc: "الكود أو الأمر الفعلي اللي بيتنفذ جوه الجهاز بعد ما الـ Exploit ينجح (زي فتح Reverse Shell)." },
+                tip: "تخيّل الـ Exploit زي الصاروخ اللي بيوصل للهدف، والـ Payload هو الرأس اللي جواه! 🚀",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=rya_d_a3",
+                discount: "50%"
+            },
+            "29": {
+                type: "hero",
+                heroTerm: "WannaCry",
+                subtitle: "هجوم الفدية العالمي (2017)",
+                desc: "واحد من أشهر وأخطر البرمجيات الخبيثة في التاريخ؛ انتشر كدودة (Worm) باستغلال ثغرة EternalBlue وأصاب أكتر من 200 ألف جهاز في 150 دولة!",
+                tip: "الدرس الأهم من WannaCry هو أهمية تنزيل تحديثات الأمان (Security Patches) أول بأول! 🌍",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=rya_d_a3",
+                discount: "50%"
+            },
+            "30": {
+                type: "hero",
+                heroTerm: "Ransomware",
+                subtitle: "برمجيات الفدية",
+                desc: "نوع خطير من الـ Malware بيشفّر ملفات وبيانات الضحية بالكامل، وبيطلب دفع فدية مالية (غالباً بعملات رقمية) مقابل مفتاح فك التشفير.",
+                tip: "أفضل حماية ضد الـ Ransomware هي الاحتفاظ بنسخ احتياطية (Backups) معزولة عن الشبكة! 💾",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=rya_d_a3",
+                discount: "50%"
+            },
+            "31": {
+                type: "compare",
+                left: { term: "Encryption", badge: "تشفير ثنائي الاتجاه", tone: "pro", desc: "تشفير البيانات لحمايتها، وممكن نفك التشفير ونرجع النص الأصلي طالما معانا المفتاح الصحيح." },
+                right: { term: "Hashing", badge: "بصمة أحادية One-Way", tone: "info", desc: "تحويل النص لبصمة رقمية ثابتة الطول في اتجاه واحد بس، ومستحيل نرجع منها النص الأصلي بسهولة." },
+                tip: "المواقع الآمنة بتحفظ الباسوردات باستخدام Hashing (زي bcrypt) مش Encryption! 🔐",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=rya_d_a3",
+                discount: "50%"
+            },
+            "32": {
+                type: "compare",
+                left: { term: "Symmetric", badge: "مفتاح واحد مشترك", tone: "info", desc: "بيستخدم نفس المفتاح الواحد للتشفير وفك التشفير (زي AES) — سريع جداً بس محتاج طريقة آمنة لمشاركة المفتاح." },
+                right: { term: "Asymmetric", badge: "مفتاحين Public & Private", tone: "pro", desc: "بيستخدم مفتاحين مرتبطين: Public Key للتشفير يقدر أي حد يشوفه، و Private Key سري لفك التشفير." },
+                tip: "بروتوكول HTTPS بيجمع بين الاتنين: بيستخدم Asymmetric لتبادل المفتاح بأمان، وبعدها Symmetric للسرعة! ⚡",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=rya_d_a3",
+                discount: "50%"
+            },
+            "33": {
+                type: "compare",
+                left: { term: "chmod 644", badge: "صلاحيات الملفات", tone: "info", desc: "بيدي صاحب الملف (Owner) صلاحية القراءة والكتابة (rw-)، وباقي المستخدمين قراءة فقط (r--)." },
+                right: { term: "chmod 755", badge: "صلاحيات السكربتات", tone: "pro", desc: "بيدي صاحب الملف كل الصلاحيات (rwx)، وباقي المستخدمين صلاحية القراءة والتشغيل (r-x)." },
+                tip: "لو عملت سكربت Bash جديد في لينكس ومش راضي يشتغل، غالباً محتاج تديله صلاحية تشغيل بـ chmod 755! 🐧",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=0xr00t",
+                discount: "60%"
+            },
+            "34": {
+                type: "hero",
+                heroTerm: "root",
+                subtitle: "Linux Superuser (UID 0)",
+                desc: "هو المستخدم الأعلى والأقوى في أنظمة Linux؛ يمتلك صلاحيات مطلقة لتعديل أي ملف، تثبيت البرامج، والتحكم الكامل في النظام.",
+                tip: "الهدف النهائي لأي اختبار اختراق سيرفر لينكس هو الوصول لصلاحيات الـ root (Privilege Escalation)! 👑",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=0xr00t",
+                discount: "60%"
+            },
+            "35": {
+                type: "hero",
+                heroTerm: "pwd",
+                subtitle: "Print Working Directory",
+                desc: "أمر أساسي في طرفية Linux بيطبعلك المسار الكامل للمجلد الحالي اللي إنت واقف جواه دلوقتي في النظام.",
+                tip: "أول ما تاخد Shell على سيرفر جديد، اكتب pwd و whoami عشان تعرف إنت فين وصلاحياتك إيه! 📂",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=0xr00t",
+                discount: "60%"
+            },
+            "36": {
+                type: "compare",
+                left: { term: "Hardware", badge: "المكونات الملموسة", tone: "info", desc: "الأجزاء المادية الملموسة في الكمبيوتر اللي تقدر تمسكها بإيدك (زي البروسيسور، الرامات، والهارد)." },
+                right: { term: "Software", badge: "البرامج والأنظمة", tone: "pro", desc: "البرامج وأنظمة التشغيل والأكواد البرمجية اللي بتشتغل على الهاردوير وتديله الأوامر." },
+                tip: "الاتنين بيكملوا بعض: الهاردوير هو الجسم، والسوفتوير هو العقل اللي بيشغله! 🧠",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=0xr00t",
+                discount: "60%"
+            },
+            "37": {
+                type: "hero",
+                heroTerm: "Encoding",
+                subtitle: "مثال شهير: Base64",
+                desc: "هو تحويل البيانات من صيغة لصيغة تانية قياسية عشان تتنقل أو تتخزن بأمان من غير ما تتلف، ومن أشهر أنواعه Base64 و URL Encoding.",
+                tip: "خد بالك: الـ Encoding مش تشفير! أي حد يقدر يفك Base64 في ثانية لأنه مفيهوش مفتاح سري! 🧩",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=0xr00t",
+                discount: "60%"
+            },
+            "38": {
+                type: "hero",
+                heroTerm: "Cyber Attack",
+                subtitle: "هجوم سيبراني",
+                desc: "أي محاولة خبيثة ومقصودة لاستهداف جهاز، نظام، أو شبكة بهدف التخريب، تعطيل الخدمة، سرقة البيانات، أو الوصول غير المصرح به.",
+                tip: "فهم طريقة تفكير المهاجم في تنفيذ الـ Cyber Attacks هو اللي بيخليك تعرف تبني دفاعات قوية ضدها! 🛡️",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=rya_d_a3",
+                discount: "50%"
+            },
+            "39": {
+                type: "compare",
+                left: { term: "Black Hat", badge: "مخترق ضار", tone: "warn", desc: "بيستغل مهاراته التقنية بشكل غير قانوني لإيذاء الأنظمة وسرقة البيانات لتحقيق مكاسب شخصية." },
+                right: { term: "White Hat", badge: "هاكر أخلاقي", tone: "pro", desc: "بيستخدم نفس المهارات بشكل قانوني وبإذن مسبق لاكتشاف الثغرات وإصلاحها لحماية الشركات." },
+                tip: "في R00TX Academy بنعلمك تفكر بعقلية الهاكر عشان تحمي الأنظمة كـ White Hat محترف! 🎩",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=rya_d_a3",
+                discount: "50%"
+            },
+            "40": {
+                type: "hero",
+                heroTerm: "Data Breach",
+                subtitle: "تسريب البيانات",
+                desc: "حادث أمني خطير بيتم فيه الوصول غير المصرح به أو تسريب معلومات سرية وحساسة (زي بيانات العملاء أو كلمات المرور) لجهات خارجية.",
+                tip: "تشفير قواعد البيانات وتطبيق مبدأ أقل صلاحية (Least Privilege) بيقللوا من خطر الـ Data Breach بشكل كبير! 🚨",
+                link: "https://academy.rootx.solutions/courses/web-application-security?ref=rya_d_a3",
+                discount: "50%"
+            }
+        };
 
-      const params = new URLSearchParams(window.location.search);
-      const rawTrack = params.get("track");
+        const urlParams = new URLSearchParams(window.location.search);
+        const rawQ = urlParams.get('q');
+        const currentQuestionId = rawQ ? rawQ.trim() : "1";
+        const currentItem = quizData[currentQuestionId];
 
-      if (rawTrack) {
-        const normalizedTrack = rawTrack.trim().toLowerCase();
-        if (TRACK_LINKS[normalizedTrack]) {
-          btn.href = TRACK_LINKS[normalizedTrack];
-          return;
+        const questionBadgeEl = document.getElementById('question-badge');
+        const cardTitleLabelEl = document.getElementById('card-title-label');
+        const countdownPanelEl = document.getElementById('countdown-panel');
+        const countdownNumberEl = document.getElementById('countdown-number');
+        const revealedBannerEl = document.getElementById('revealed-banner');
+        const answerCardEl = document.getElementById('answer-card');
+        const richAnswerContainerEl = document.getElementById('rich-answer-container');
+        const wizardMascotEl = document.getElementById('wizard-mascot');
+
+        const giftSectionEl = document.getElementById('gift-section');
+        const giftClosedBoxEl = document.getElementById('gift-closed-box');
+        const giftLidGroupEl = document.getElementById('gift-lid-group');
+        const giftOpenedCardEl = document.getElementById('gift-opened-card');
+        const discountHeadlineEl = document.getElementById('discount-headline');
+        const rewardLinkBtnEl = document.getElementById('reward-link-btn');
+        const rewardUrlDisplayEl = document.getElementById('reward-url-display');
+        const copyLinkBtnEl = document.getElementById('copy-link-btn');
+
+        let activeRewardUrl = "";
+
+        function renderRichAnswerCard(item) {
+            const toneStyles = {
+                warn: {
+                    box: "bg-[#160b0b] border-red-500/40",
+                    title: "text-red-400",
+                    badge: "bg-red-500/15 text-red-300 border-red-500/30"
+                },
+                info: {
+                    box: "bg-[#0a131a] border-cyan-400/40",
+                    title: "text-cyan-300",
+                    badge: "bg-cyan-400/15 text-cyan-200 border-cyan-400/30"
+                },
+                pro: {
+                    box: "bg-[#0d1a0d] border-[#66FF00]/55",
+                    title: "text-[#66FF00]",
+                    badge: "bg-[#66FF00]/15 text-[#66FF00] border-[#66FF00]/35"
+                }
+            };
+
+            if (item.type === "compare") {
+                const leftStyle = toneStyles[item.left.tone] || toneStyles.info;
+                const rightStyle = toneStyles[item.right.tone] || toneStyles.pro;
+
+                return `
+                    <div class="grid grid-cols-1 gap-3">
+                        <div class="${leftStyle.box} border rounded-2xl p-3.5 text-right transition-all">
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <span dir="ltr" class="font-mono-tech font-bold text-base sm:text-lg ${leftStyle.title} tracking-wide">${item.left.term}</span>
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${leftStyle.badge}">${item.left.badge}</span>
+                            </div>
+                            <p class="text-sm sm:text-[15px] text-gray-200 leading-relaxed font-medium">${item.left.desc}</p>
+                        </div>
+
+                        <div class="${rightStyle.box} border rounded-2xl p-3.5 text-right transition-all">
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <span dir="ltr" class="font-mono-tech font-bold text-base sm:text-lg ${rightStyle.title} tracking-wide">${item.right.term}</span>
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${rightStyle.badge}">${item.right.badge}</span>
+                            </div>
+                            <p class="text-sm sm:text-[15px] text-gray-200 leading-relaxed font-medium">${item.right.desc}</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#060a06] border border-[#66FF00]/25 rounded-2xl p-3 flex items-start gap-2.5 text-right">
+                        <span class="text-base shrink-0 mt-0.5">💡</span>
+                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">${item.tip}</p>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="bg-[#0d1a0d] border border-[#66FF00]/55 rounded-2xl p-4 text-center">
+                    <div dir="ltr" class="inline-block font-mono-tech text-2xl sm:text-3xl font-black text-[#66FF00] neon-text-glow tracking-wider px-4 py-1.5 rounded-xl bg-[#66FF00]/10 border border-[#66FF00]/35 mb-2">
+                        ${item.heroTerm}
+                    </div>
+                    <div dir="ltr" class="font-mono-tech text-xs text-[#66FF00]/80 tracking-wide mb-3">
+                        ${item.subtitle}
+                    </div>
+                    <p class="text-sm sm:text-base text-gray-100 leading-relaxed font-medium text-right bg-[#070c07]/80 border border-[#66FF00]/20 rounded-xl p-3">
+                        ${item.desc}
+                    </p>
+                </div>
+
+                <div class="bg-[#060a06] border border-[#66FF00]/25 rounded-2xl p-3 flex items-start gap-2.5 text-right">
+                    <span class="text-base shrink-0 mt-0.5">💡</span>
+                    <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">${item.tip}</p>
+                </div>
+            `;
         }
-      }
 
-      btn.href = "https://tally.so/r/Z9aA50";
-    }
+        const paddedNum = currentQuestionId.padStart(2, '0');
+        if (currentItem) {
+            questionBadgeEl.innerText = `CARD #${paddedNum}`;
+            cardTitleLabelEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#66FF00]"></span> إجابة بطاقة #${paddedNum}`;
+            richAnswerContainerEl.innerHTML = renderRichAnswerCard(currentItem);
 
-    function startTrailTypewriter() {
-      const text =
-        "Congratulations on reaching this stage! Team CIS welcomes you, and to continue your journey with us, head down the trail and solve your task.";
-      const target = document.getElementById("trailTypewriter");
-      if (!target) return;
-
-      target.textContent = "";
-      let index = 0;
-
-      function typeNext() {
-        if (index <= text.length) {
-          target.textContent = text.slice(0, index);
-          index++;
-          setTimeout(typeNext, 26);
-        }
-      }
-
-      typeNext();
-    }
-
-    function triggerCelebratoryBurst() {
-      const stage = document.getElementById("celebrationStage");
-      const canvas = document.getElementById("burstCanvas");
-      if (!stage || !canvas) return;
-
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-
-      function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-      resizeCanvas();
-      window.addEventListener("resize", resizeCanvas);
-
-      const palette = ["#fff1e6", "#fff0a4", "#e5cf9d", "#34d399", "#10b981", "#fef3c7"];
-      const particles = [];
-
-      function spawnBurst(originX, originY, count) {
-        for (let i = 0; i < count; i++) {
-          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
-          const speed = 2.4 + Math.random() * 6.8;
-          particles.push({
-            x: originX,
-            y: originY,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - 1.2,
-            size: 2 + Math.random() * 3.5,
-            color: palette[Math.floor(Math.random() * palette.length)],
-            alpha: 1,
-            decay: 0.012 + Math.random() * 0.01,
-            gravity: 0.08,
-            isRibbon: Math.random() > 0.55,
-            rotation: Math.random() * Math.PI * 2,
-            spin: (Math.random() - 0.5) * 0.2,
-          });
-        }
-      }
-
-      const w = canvas.width;
-      const h = canvas.height;
-      spawnBurst(w * 0.5, h * 0.38, 85);
-      setTimeout(() => spawnBurst(w * 0.28, h * 0.28, 55), 240);
-      setTimeout(() => spawnBurst(w * 0.72, h * 0.3, 55), 420);
-
-      let frameId;
-      const startTime = performance.now();
-
-      function animate(now) {
-        const elapsed = now - startTime;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        for (let i = particles.length - 1; i >= 0; i--) {
-          const p = particles[i];
-          p.vx *= 0.985;
-          p.vy = p.vy * 0.985 + p.gravity;
-          p.x += p.vx;
-          p.y += p.vy;
-          p.alpha -= p.decay;
-          p.rotation += p.spin;
-
-          if (p.alpha <= 0) {
-            particles.splice(i, 1);
-            continue;
-          }
-
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, p.alpha);
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rotation);
-          ctx.fillStyle = p.color;
-          ctx.shadowColor = p.color;
-          ctx.shadowBlur = 8;
-
-          if (p.isRibbon) {
-            ctx.fillRect(-p.size * 1.4, -p.size * 0.45, p.size * 2.8, p.size * 0.9);
-          } else {
-            ctx.beginPath();
-            ctx.arc(0, 0, p.size, 0, Math.PI * 2);
-            ctx.fill();
-          }
-          ctx.restore();
-        }
-
-        if (elapsed < 3400 && particles.length > 0) {
-          frameId = requestAnimationFrame(animate);
+            discountHeadlineEl.innerHTML = `ليك خصم <span class="text-[#66FF00] neon-text-glow">${currentItem.discount}</span> على كورسات R00TX Academy!`;
+            rewardLinkBtnEl.href = currentItem.link;
+            rewardUrlDisplayEl.innerText = currentItem.link;
+            activeRewardUrl = currentItem.link;
         } else {
-          cancelAnimationFrame(frameId);
-          stage.classList.add("is-fading");
-          setTimeout(() => {
-            stage.style.display = "none";
-          }, 700);
+            questionBadgeEl.innerText = `INVALID`;
+            cardTitleLabelEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-red-400"></span> كود غير صالح`;
+            richAnswerContainerEl.innerHTML = `
+                <div class="bg-[#160b0b] border border-red-500/40 rounded-2xl p-4 text-center">
+                    <p class="text-base font-bold text-red-300 mb-1">أوبس يا هاكر! 😅 الكود ده غير صالح</p>
+                    <p class="text-xs text-gray-300">من فضلك امسح الـ QR Code الموجود على ظهر الكارت مباشرة.</p>
+                </div>
+            `;
         }
-      }
 
-      frameId = requestAnimationFrame(animate);
-    }
+        let countdownTimers = [];
+        let isGiftOpened = false;
 
-    window.addEventListener("DOMContentLoaded", () => {
-      applyTrackUrlFromQuery();
-      triggerCelebratoryBurst();
-      startTrailTypewriter();
-    });
-  </script>
+        function renderCountNumber(num) {
+            countdownNumberEl.classList.remove('num-pop');
+            void countdownNumberEl.offsetWidth;
+            countdownNumberEl.innerText = num;
+            countdownNumberEl.classList.add('num-pop');
+        }
+
+        function revealAnswerAutomatically() {
+            countdownPanelEl.classList.add('hidden');
+            revealedBannerEl.classList.remove('hidden');
+            revealedBannerEl.classList.add('num-pop');
+
+            wizardMascotEl.classList.remove('wizard-excited', 'wizard-float', 'wizard-celebrate');
+            void wizardMascotEl.offsetWidth;
+            wizardMascotEl.classList.add('wizard-celebrate');
+
+            setTimeout(() => {
+                wizardMascotEl.classList.remove('wizard-celebrate');
+                wizardMascotEl.classList.add('wizard-float');
+            }, 680);
+
+            answerCardEl.classList.remove('hidden');
+            answerCardEl.classList.add('reveal-enter');
+
+            if (currentItem) {
+                setTimeout(() => {
+                    giftSectionEl.classList.remove('hidden');
+                    giftSectionEl.classList.add('reveal-enter');
+                }, 350);
+            }
+
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 70,
+                    spread: 70,
+                    origin: { y: 0.5 },
+                    colors: ['#66FF00', '#a8ff60', '#ffffff', '#228b00']
+                });
+            }
+        }
+
+        function openGiftBox() {
+            if (isGiftOpened) return;
+            isGiftOpened = true;
+
+            giftLidGroupEl.classList.add('gift-lid-opening');
+
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 95,
+                    spread: 85,
+                    origin: { y: 0.72 },
+                    colors: ['#66FF00', '#b4ff78', '#ffffff', '#32cd32']
+                });
+            }
+
+            setTimeout(() => {
+                giftClosedBoxEl.classList.add('hidden');
+                giftOpenedCardEl.classList.remove('hidden');
+                giftOpenedCardEl.classList.add('reveal-enter');
+            }, 380);
+        }
+
+        giftClosedBoxEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openGiftBox();
+            }
+        });
+
+        function copyRewardLink() {
+            const tempInput = document.createElement('input');
+            tempInput.value = activeRewardUrl;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            copyLinkBtnEl.innerText = "تم النسخ ✅";
+            setTimeout(() => {
+                copyLinkBtnEl.innerText = "نسخ اللينك 📋";
+            }, 2000);
+        }
+
+        function startCountdown() {
+            countdownTimers.forEach(timer => clearTimeout(timer));
+            countdownTimers = [];
+
+            isGiftOpened = false;
+            answerCardEl.classList.add('hidden');
+            answerCardEl.classList.remove('reveal-enter');
+            revealedBannerEl.classList.add('hidden');
+            countdownPanelEl.classList.remove('hidden');
+
+            giftSectionEl.classList.add('hidden');
+            giftSectionEl.classList.remove('reveal-enter');
+            giftClosedBoxEl.classList.remove('hidden');
+            giftLidGroupEl.classList.remove('gift-lid-opening');
+            giftOpenedCardEl.classList.add('hidden');
+            giftOpenedCardEl.classList.remove('reveal-enter');
+
+            wizardMascotEl.classList.remove('wizard-float', 'wizard-celebrate');
+            wizardMascotEl.classList.add('wizard-excited');
+
+            renderCountNumber(3);
+
+            countdownTimers.push(setTimeout(() => {
+                renderCountNumber(2);
+            }, 850));
+
+            countdownTimers.push(setTimeout(() => {
+                renderCountNumber(1);
+            }, 1700));
+
+            countdownTimers.push(setTimeout(() => {
+                revealAnswerAutomatically();
+            }, 2550));
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            startCountdown();
+        });
+    </script>
 </body>
 </html>
